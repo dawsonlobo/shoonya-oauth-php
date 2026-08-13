@@ -12,9 +12,17 @@ use MongoDB\Exception\Exception as MongoException;
 // Configuration
 // ---------------------------------------------------------
 
-$mongoUri = getenv('MONGODB_URI');
-$databaseName = getenv('MONGODB_DATABASE');
-$collectionName = getenv('MONGODB_COLLECTION');
+
+declare(strict_types=1);
+
+$configPath = PHP_OS_FAMILY === 'Windows'
+    ? '/private/config.php'
+    : '/home/YOUR_CPANEL_USER/private/config.php';
+
+$config = require_once $configPath;
+$mongoUri = $config['mongodb']['uri'];
+$databaseName = $config['mongodb']['database'];
+$collectionName = $config['mongodb']['collection'];
 
 if (!$mongoUri || !$databaseName || !$collectionName) {
     http_response_code(500);
