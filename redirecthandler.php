@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 require_once __DIR__ . '/vendor/autoload.php';
@@ -12,12 +11,9 @@ use MongoDB\Exception\Exception as MongoException;
 // Configuration
 // ---------------------------------------------------------
 
-
-declare(strict_types=1);
-
 $configPath = PHP_OS_FAMILY === 'Windows'
-    ? '/private/config.php'
-    : '/home/YOUR_CPANEL_USER/private/config.php';
+    ? 'D:\xampp\htdocs\shoonya-oauth-php\private\config.php'
+    : '/home/algotmyp/private/config.php';
 
 $config = require_once $configPath;
 $mongoUri = $config['mongodb']['uri'];
@@ -121,6 +117,7 @@ try {
     // -----------------------------------------------------
 
     $documentIp = $document['ip'] ?? null;
+
 
     if (!$documentIp || !hash_equals((string) $documentIp, $requestIp)) {
         respond(403, 'IP address does not match');
